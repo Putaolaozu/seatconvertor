@@ -4,12 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>班级座位表编辑神器</title>
-<link rel="stylesheet" href="style.css?v=20261129">
+<link rel="stylesheet" href="style.css?v=20261201">
 <link rel="icon" href="favicon.jpg" type="image/jpeg">
-<link rel="preload" href="icons/minus.svg" as="image" type="image/svg+xml">
-<link rel="preload" href="icons/cross.svg" as="image" type="image/svg+xml">
-<link rel="preload" href="icons/aisle-open.svg" as="image" type="image/svg+xml">
-<link rel="preload" href="icons/aisle-close.svg" as="image" type="image/svg+xml">
 </head>
 <body>
 <main class="page">
@@ -127,12 +123,16 @@
 
 <template id="tplRemoveSeatBtn">
   <button type="button" class="remove-seat" title="移至待分配区">
-    <span class="icon icon-minus" aria-hidden="true"></span>
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3 8h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
   </button>
 </template>
 <template id="tplCrossBtn">
   <button type="button">
-    <span class="icon icon-cross" aria-hidden="true"></span>
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
   </button>
 </template>
 

@@ -634,20 +634,6 @@ body.dragging-arrangement, body.dragging-arrangement * {
   mask-image: url("icons/undo.svg");
 }
 
-.icon-minus {
-  width: 15px;
-  height: 15px;
-  -webkit-mask-image: url("icons/minus.svg");
-  mask-image: url("icons/minus.svg");
-}
-
-.icon-cross {
-  width: 13px;
-  height: 13px;
-  -webkit-mask-image: url("icons/cross.svg");
-  mask-image: url("icons/cross.svg");
-}
-
 /* ==========================================
    12. 超过 8 列时，页面随座位表自适应增宽
    ========================================== */
