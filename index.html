@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>班级座位表编辑神器</title>
-<link rel="stylesheet" href="style.css?v=20261201">
+<link rel="stylesheet" href="style.css?v=20261208">
 <link rel="icon" href="favicon.jpg" type="image/jpeg">
 </head>
 <body>
@@ -40,6 +40,12 @@
   </div>
   <div class="statusline">
     <div class="view-state"><span class="state-dot"></span><span id="viewTitle">教师视角</span></div>
+    <div class="shift-controls" id="shiftControls" hidden aria-label="整班平移座位">
+      <button type="button" class="btn shift-btn" data-shift="up" title="整班向上平移一行">↑ 上移</button>
+      <button type="button" class="btn shift-btn" data-shift="down" title="整班向下平移一行">↓ 下移</button>
+      <button type="button" class="btn shift-btn" data-shift="left" title="整班向左平移一列">← 左移</button>
+      <button type="button" class="btn shift-btn" data-shift="right" title="整班向右平移一列">→ 右移</button>
+    </div>
   </div>
   <section class="board">
     <button type="button" class="classroom-door" data-door="front-left" aria-pressed="false" title="点击添加教室门"></button>
@@ -142,6 +148,6 @@
   <div class="menu-item" id="menuPaste">粘贴</div>
 </div>
 
-<script src="script.js?v=20261129"></script>
+<script src="script.js?v=20261208"></script>
 </body>
 </html>
