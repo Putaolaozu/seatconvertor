@@ -41,6 +41,7 @@
   const clearModal = get('clearModal');
   const confirmClearBtn = get('confirmClearBtn');
   const cancelClearBtn = get('cancelClearBtn');
+  const shiftControls = get('shiftControls');
 
   // 按钮模板与座位编辑框
   const createRemoveSeatBtn = () => get('tplRemoveSeatBtn').content.firstElementChild.cloneNode(true);
@@ -184,6 +185,7 @@
     });
     topStageArea.hidden = !studentView;
     bottomStageArea.hidden = studentView;
+    shiftControls.hidden = !arrangeMode;
     seatCount.textContent = `${rows} 行 × ${cols} 列 · 共 ${rows * cols} 座位`;
     // 动态计算表格最小宽度：每列大约分配 75px，保证列多时出现横向滚动条而不至于挤压
     table.style.minWidth = `${Math.max(850, cols * 78)}px`;
@@ -901,6 +903,37 @@
     render();
     showToast('已添加讲台旁特座');
   };
+
+  //整圈循环轮换
+  function shiftSeats(direction) {
+  if (!arrangeMode || rows <= 0 || cols <= 0) return;
+  recordUndo();
+
+  if (direction === 'up') {
+    seats.push(seats.shift());
+  } else if (direction === 'down') {
+    seats.unshift(seats.pop());
+  } else if (direction === 'left') {
+    for (let r = 0; r < rows; r++) {
+      seats[r].push(seats[r].shift());
+    }
+  } else if (direction === 'right') {
+    for (let r = 0; r < rows; r++) {
+      seats[r].unshift(seats[r].pop());
+    }
+  }
+
+  selectionRange = null;
+  render();
+
+  const labelMap = { up: '向上', down: '向下', left: '向左', right: '向右' };
+  showToast(`已整班${labelMap[direction]}轮换`);
+}
+
+shiftControls.addEventListener('click', e => {
+  const btn = e.target.closest('.shift-btn');
+  if (btn) shiftSeats(btn.dataset.shift);
+});
 
 
   // 监听特座输入框文字变化（采用局部更新，避免全量 render 导致光标丢失）

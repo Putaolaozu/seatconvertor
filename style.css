@@ -112,6 +112,18 @@ h2 {font-size: medium;}
   align-items: center;
   gap: 12px;
 }
+.shift-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.shift-btn {
+  height: 32px;
+  padding: 0 10px;
+  font-size: 13px;
+  border-radius: 8px;
+}
 /* 紧挨着讲台两侧的特座包裹组 */
 .extra-seats-group {
   display: flex;
