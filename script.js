@@ -298,13 +298,28 @@
     if (nextRows === rows && nextCols === cols) return render();
     recordUndo();
     selectionRange = null;
+
+    const rowDiff = nextRows - rows;
+    let nextSeats = seats.map(r => [...r]);
+
+    if (rowDiff > 0) {
+      const emptyRows = Array.from({ length: rowDiff }, () => Array(cols).fill(''));
+      nextSeats = studentView ? [...nextSeats, ...emptyRows] : [...emptyRows, ...nextSeats];
+    } else if (rowDiff < 0) {
+      const removeCount = Math.abs(rowDiff);
+      nextSeats = studentView
+        ? nextSeats.slice(0, nextRows)
+        : nextSeats.slice(removeCount);
+    }
+
     rows = nextRows;
     cols = nextCols;
     aisleGaps = normalizeAisleGaps(aisleGaps, cols);
-    seats = Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, (_, c) => seats[r]?.[c] ?? ''));
+    seats = Array.from({ length: rows }, (_, r) =>
+      Array.from({ length: cols }, (_, c) => nextSeats[r]?.[c] ?? '')
+    );
     render();
   }
-
   function focusCell(r, c, preserveRange = false) {
     if (r < 0 || c < 0 || r >= rows || c >= cols) return;
     if (!preserveRange && selectionRange) { selectionRange = null; paintSelection(); }
