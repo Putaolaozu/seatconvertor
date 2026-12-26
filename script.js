@@ -595,8 +595,8 @@
     const text = batchTextarea.value;
     if (!text.trim()) return showToast("请输入或粘贴名单");
     const names = text
-      .replace(/\\r\\n?/g, "\\n")
-      .split("\\n")
+      .replace(/\r\n?/g, "\n")
+      .split("\n")
       .map(cleanText)
       .filter(Boolean);
     if (names.length === 0) return showToast("没有检测到有效姓名");
